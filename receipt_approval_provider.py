@@ -1,22 +1,21 @@
 import re
 from datetime import date
-from approvaltests.namer.namer_base import NamerBase
+from approvaltests.core.namer import Namer
 
 
-class FixtureNamer(NamerBase):
+class FixtureNamer(Namer):
     def __init__(self, name, approved_dir):
-        super().__init__(extension=".txt")
         self._name = name
         self._approved_dir = approved_dir
 
-    def get_file_name(self):
-        return self._name
+    def get_approved_file(self, extension_with_dot):
+        return self._file_for(self.APPROVED_WITHOUT_DOT, extension_with_dot)
 
-    def get_directory(self):
-        return str(self._approved_dir)
+    def get_received_file(self, extension_with_dot):
+        return self._file_for(self.RECEIVED_WITHOUT_DOT, extension_with_dot)
 
-    def config_directory(self):
-        return str(self._approved_dir)
+    def _file_for(self, approved_or_received, extension_with_dot):
+        return str(self._approved_dir / f"{self._name}.{approved_or_received}{extension_with_dot}")
 
 
 class ParsedReceipt:
